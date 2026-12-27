@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image, { type StaticImageData } from "next/image";
 import envelope from "@/assets/ever-after/envelope.jpg";
 import home from "@/assets/ever-after/home.jpg";
 import card from "@/assets/ever-after/phone-card.jpg";
@@ -9,7 +8,9 @@ import reply from "@/assets/ever-after/phone-reply.jpg";
 import planner from "@/assets/ever-after/planner.jpg";
 import seating from "@/assets/ever-after/seating.jpg";
 import { DemoLink } from "@/components/demo-link";
+import { everAfterRecording } from "@/components/concepts";
 import { FinalCta } from "@/components/sections";
+import { Facts, Goals, Phone, Shot, Technology, TrySteps, WhatIf } from "@/components/study";
 
 /** Every visit starts with a sealed envelope, addressed to a sample guest. */
 const sampleEnvelope = "/ever-after/i/THR2V8NCPK?envelope";
@@ -40,11 +41,6 @@ const what = [
   ["The door team welcomes the wrong person", "They can undo it in one tap. The correction is recorded, not hidden.", "/ever-after/planner/door"],
 ];
 
-const Shot = ({ src, alt, sizes, className = "" }: { src: StaticImageData; alt: string; sizes: string; className?: string }) => <Image src={src} alt={alt} sizes={sizes} placeholder="blur" className={`h-auto w-full ${className}`} />;
-const Phone = ({ src, alt, note }: { src: StaticImageData; alt: string; note: string }) => (
-  <figure><div className="overflow-hidden rounded-[1.75rem] border-[6px] border-navy bg-navy"><Shot src={src} alt={alt} sizes="(min-width: 1024px) 280px, 45vw" /></div><figcaption className="mt-4">{note}</figcaption></figure>
-);
-
 export default function EverAfterStudy() {
   return (
     <>
@@ -58,7 +54,7 @@ export default function EverAfterStudy() {
             <DemoLink href="/ever-after/planner" className="button border border-white hover:bg-white hover:text-navy">See the planner&apos;s side</DemoLink>
           </div>
         </div>
-        <div className="wrap mt-12 md:mt-16"><div className="max-h-[42rem] overflow-hidden rounded-t-xl"><Image src={home} alt="The wedding home page: Amara and Daniel's names in tall letters above a vintage painting of arum lilies by the sea" sizes="(min-width: 1280px) 1180px, 94vw" preload className="h-auto w-full" /></div></div>
+        <div className="wrap mt-12 pb-14 md:mt-16 md:pb-20">{everAfterRecording}</div>
       </header>
 
       <section className="wrap band grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-20">
@@ -67,7 +63,7 @@ export default function EverAfterStudy() {
           <p className="mt-5 text-lg text-slate">Amara and Daniel are marrying in Cape Town, and their guests are flying in from several countries. Some are invited for the whole weekend and some for the ceremony only. Some answer everything by phone, and some have never replied to an invitation online.</p>
           <p className="mt-4 text-lg text-slate">Their planner&apos;s worry is the hundred small messages in between: &ldquo;What time again?&rdquo; &ldquo;Can I bring my cousin?&rdquo; &ldquo;Did you get my reply?&rdquo;</p>
         </div>
-        <dl className="divide-y divide-line self-start border-y border-line">{facts.map(([k, v]) => <div key={k} className="grid grid-cols-[6rem_1fr] gap-4 py-3.5"><dt className="text-slate">{k}</dt><dd className="font-medium">{v}</dd></div>)}</dl>
+        <Facts items={facts} />
       </section>
 
       <section className="band bg-paper">
@@ -75,7 +71,7 @@ export default function EverAfterStudy() {
           <div>
             <h2 className="title">The brief</h2>
             <p className="mt-5 text-lg text-slate">The couple want something beautiful and personal. The planner wants something organized that won&apos;t let her down. Neither should have to give way.</p>
-            <ul className="mt-6 space-y-3">{["Every guest sees only what they're invited to", "A reply takes about two minutes, on any phone", "Private needs reach the planner and nobody else", "Changes reach the right people, with the old plan beside the new one", "The planner always knows what changed, when and who did it"].map((t) => <li key={t} className="border-l-4 border-teal pl-4">{t}</li>)}</ul>
+            <Goals items={["Every guest sees only what they're invited to", "A reply takes about two minutes, on any phone", "Private needs reach the planner and nobody else", "Changes reach the right people, with the old plan beside the new one", "The planner always knows what changed, when and who did it"]} />
           </div>
           <div>
             <h2 className="title">Our approach</h2>
@@ -117,42 +113,22 @@ export default function EverAfterStudy() {
           <h2 className="title">The technology</h2>
           <p className="mt-5 text-slate">The demo keeps all its data in your own browser, so you can change anything without affecting other visitors. For a real wedding, the same rules would run on a secure server with sign-in for the team and real message delivery.</p>
         </div>
-        <dl className="divide-y divide-line border-y border-line">
-          {[
+        <Technology items={[
             ["Website and workspace", "Next.js, React and TypeScript, designed for phones first"],
             ["The envelope", "Three.js, loaded only on devices that can show it"],
             ["Guest list rules", "Kept separate from the screens and covered by automated tests, including every case below that changes the list"],
             ["Offline", "Opened invitations and passes are stored on the guest's phone"],
             ["Privacy", "Three levels of access, private links and exports that leave out what each person shouldn't see"],
             ["Accessibility", "Keyboard and screen reader support, larger text, reduced motion and printable passes"],
-          ].map(([k, v]) => <div key={k} className="grid gap-x-6 gap-y-1 py-4 sm:grid-cols-[12rem_1fr]"><dt className="font-semibold">{k}</dt><dd className="text-slate">{v}</dd></div>)}
-        </dl>
+          ]} />
       </section>
 
-      <section className="band bg-paper">
-        <div className="wrap">
-          <h2 className="title max-w-3xl">Beyond the obvious</h2>
-          <p className="mt-4 max-w-2xl text-lg text-slate">We don&apos;t just design for what should happen. We design for what could happen. You can try each of these in the demo.</p>
-          <ul className="mt-10 border-b border-line">
-            {what.map(([q, a, href]) => (
-              <li key={q} className="grid gap-x-10 gap-y-2 border-t border-line py-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_auto]">
-                <h3 className="text-xl">{q}</h3>
-                <p className="text-slate">{a}</p>
-                <DemoLink href={href} about={q} className="inline-flex min-h-11 items-center gap-1.5 self-start font-semibold text-teal-ink underline underline-offset-4">Try it</DemoLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <WhatIf items={what} />
 
       <section className="wrap band grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
           <h2 className="title">Explore the experience</h2>
-          <ol className="mt-6 space-y-5">
-            {[["Open an envelope", sampleEnvelope, "You're Thomas, who may bring one guest."], ["Send a reply", "/ever-after/i/THR2V8NCPK/reply", "Try leaving something out first."], ["Switch to the planner", "/ever-after/planner", "Find the reply you just sent, then give Thomas a table."]].map(([t, h, d], n) => (
-              <li key={t} className="flex gap-5"><span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-navy font-display font-bold text-white">{n + 1}</span><span><DemoLink href={h} className="inline-flex min-h-11 items-center gap-1.5 text-lg font-semibold underline underline-offset-4">{t}</DemoLink><span className="block text-slate">{d}</span></span></li>
-            ))}
-          </ol>
+          <TrySteps items={[["Open an envelope", sampleEnvelope, "You're Thomas, who may bring one guest."], ["Send a reply", "/ever-after/i/THR2V8NCPK/reply", "Try leaving something out first."], ["Switch to the planner", "/ever-after/planner", "Find the reply you just sent, then give Thomas a table."]]} />
         </div>
         <div>
           <h2 className="title">The result</h2>

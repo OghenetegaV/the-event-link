@@ -19,6 +19,12 @@
   --color-lily: #fffdf8;
   --color-sky: #dcdedb;
   --color-rule: #cfd3c9;
+  /* Nexus Summit concept only */
+  --color-night: #0a110f;
+  --color-slab: #111916;
+  --color-edge: #223029;
+  --color-frost: #f0f5f2;
+  --color-ash: #9bafa7;
   --font-sans: var(--font-inter);
   --font-display: var(--font-manrope);
 }

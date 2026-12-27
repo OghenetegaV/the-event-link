@@ -144,28 +144,3 @@ export function CheckInMock() {
     </Mock>
   );
 }
-
-export function RegistrationMock() {
-  return (
-    <Mock width={52}>
-      <div className="m-frame">
-        <div className="m-bar"><i /><i /><i /><span>Harbour Summit registration</span></div>
-        <div className="m-reg">
-          <div>
-            <Photo src={summit} sizes="(min-width: 768px) 360px, 45vw" className="m-shot" />
-            <b>Join us at Harbour Summit</b>
-            <p>Talks, working sessions and time to meet people doing the same job as you.</p>
-          </div>
-          <div>
-            <b>I&apos;m attending as a</b>
-            <div className="m-pick"><p>Delegate</p><p>Speaker</p><p>Sponsor</p></div>
-            <div className="m-input">Priya Nair</div>
-            <div className="m-input">Session: Teams that last</div>
-            <span className="m-btn">Complete registration</span>
-          </div>
-        </div>
-      </div>
-    </Mock>
-  );
-}
-

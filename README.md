@@ -23,6 +23,10 @@ Company website, built with Next.js, TypeScript, Tailwind CSS, Motion and Lucide
 
 `archive/automark-version.tar.gz` holds the earlier design.
 
+## Project recordings
+
+Each finished concept is shown as two screen recordings, a scroll through the site and its best moment on a phone. They live in `public/recordings/` as `<name>.mp4` with a `<name>.jpg` still, and are placed in `src/components/concepts.tsx`. The laptop clip is 1280 by 800 and the phone clip 540 by 1108. Replace a file using the same name to swap it.
+
 ## The Ever After (wedding concept)
 
 - Demo: `/ever-after`. Planner's workspace: `/ever-after/planner`. Case study: `/work/the-ever-after`.
@@ -31,3 +35,17 @@ Company website, built with Next.js, TypeScript, Tailwind CSS, Motion and Lucide
 - `seed.ts` holds the sample guests. `store.ts` keeps each visitor's changes in their own browser. To run a real wedding, replace `store.ts` with calls to a server that applies the same rules, checks who is signed in and sends the messages.
 - `public/ever-after/sw.js` keeps opened invitations and passes working offline. It only runs in production builds.
 - Picture and map credits are at `/ever-after/credits`. The OpenStreetMap credit must stay.
+
+## Nexus Summit (conference concept)
+
+- Demo: `/nexus`. Organizer: `/nexus/control`. Case study: `/work/nexus-summit`.
+- Pages are in `src/app/nexus`, everything else in `src/nexus`.
+- The summit reads as a real organizer's site. Notes about the concept, the roles to try and the sample codes sit behind the small "Concept" button at the edge of every page (`demo-guide.tsx`), and the footer's small print says it's a concept.
+- Design: a deep green-black site on a fine grid, with mint highlights, tight bordered cards and pale sections in between. The layout follows a Dribbble reference the client chose (ZeBeyond, by Phenomenon Studio); the code, pictures and words are our own. The styles are in `nexus.css`.
+- `logic.ts` holds the rules for registration, the programme and sharing, and `logic.test.ts` checks them. Run `npm test`.
+- `programme.ts` holds the sessions, speakers and partners. `people.ts` makes the sample attendees.
+- `src/assets/nexus/speakers/` holds the speakers' portraits, named by speaker id. They're AI-generated (Higgsfield Soul 2.0), and the site says so in its footer.
+- `venue.ts` is the floor plan. The 3D building (`venue-scene.ts`) and the flat plan are both drawn from it.
+- `store.ts` keeps each visitor's changes in their own browser. A real summit needs a server that applies the same rules, checks who is signed in and sends the messages.
+- `public/nexus/sw.js` keeps an opened schedule and pass working offline. It only runs in production builds.
+- Sample codes: attendee `MAYA-2K7Q`, speaker `SPK-OSEI`, exhibitor `EXH-BRAMB`, sponsor `SPN-NORTH`, VIP invitation `VIP-NEXUS27`.

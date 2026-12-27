@@ -1,0 +1,223 @@
+/* Nexus Summit has its own look. Everything here is scoped to .nx so it can't leak into other sites.
+   Deep green-black, an emerald glow, thin grid lines and slanted outlines. Dark and pale sections take turns. */
+.nx { color-scheme: dark; --bg: var(--color-night); --card: var(--color-slab); --fg: var(--color-frost); --dim: var(--color-ash); --line: var(--color-edge); --line-strong: #3b4f47; --mint: #4fe6b0; --accent: var(--mint); --grad: linear-gradient(90deg, #25d5d9, #3df0a8); --ink: #06231b; --header: 4.75rem; --rule: 1px solid var(--line); --ease: cubic-bezier(0.16, 1, 0.3, 1); background: var(--bg); color: var(--fg); font-family: var(--font-nx), system-ui, sans-serif; font-size: 1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+/* A pale section turns every shared piece inside it light. */
+.nx .pale { color-scheme: light; --bg: #e7ece9; --card: #dce3df; --fg: #0d1512; --dim: #4a5a53; --line: #c8d2cd; --line-strong: #8d9c95; --accent: #06664f; background: var(--bg); color: var(--fg); }
+/* And a dark card inside a pale section turns them back. */
+.nx .dark { color-scheme: dark; --bg: var(--color-night); --card: var(--color-slab); --fg: var(--color-frost); --dim: var(--color-ash); --line: var(--color-edge); --line-strong: #3b4f47; --accent: var(--mint); color: var(--fg); }
+.nx :is(h1, h2, h3, .h1, .h2, .h3) { font-family: inherit; font-weight: 400; letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
+.nx .display { font-size: clamp(2.4rem, 4.5vw, 4rem); font-weight: 400; letter-spacing: -0.035em; line-height: 1.04; }
+.nx .h1 { font-size: clamp(2.2rem, 4.6vw, 3.9rem); letter-spacing: -0.035em; line-height: 1.05; }
+.nx .h2 { font-size: clamp(1.6rem, 2.9vw, 2.4rem); letter-spacing: -0.03em; line-height: 1.12; }
+.nx .h3 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.012em; line-height: 1.3; }
+.nx .statement { font-size: clamp(1.55rem, 3vw, 2.55rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.18; text-wrap: balance; }
+.nx .lede { font-size: clamp(1.02rem, 1.3vw, 1.15rem); line-height: 1.55; color: var(--dim); text-wrap: pretty; }
+/* The second half of a heading takes the summit's colour. */
+.nx .hl { color: var(--accent); }
+@supports (background-clip: text) or (-webkit-background-clip: text) { .nx .hl { background: linear-gradient(90deg, #9af7d8, #3fe5a8); -webkit-background-clip: text; background-clip: text; color: transparent; } .nx .pale .hl { background-image: linear-gradient(90deg, #08826a, #0c9f7d); } }
+.nx .eyebrow { font-family: var(--font-code), ui-monospace, monospace; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--dim); line-height: 1.5; }
+.nx .eyebrow > svg { display: inline; width: 1.05em; height: 1.05em; margin-right: 0.6em; vertical-align: -0.18em; }
+.nx .num { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.5rem; margin-right: 0.7rem; padding-inline: 0.3rem; border-radius: 5px; background: var(--fg); color: var(--bg); letter-spacing: 0.02em; }
+.nx .page { width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+.nx .gap-y { padding-block: clamp(4rem, 8vw, 7rem); }
+.nx .time { font-family: var(--font-code), ui-monospace, monospace; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.nx .muted { color: var(--dim); }
+.nx :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.nx [tabindex="-1"]:focus-visible { outline: none; }
+.nx ::selection { background: var(--mint); color: var(--ink); }
+
+.nx .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.9rem; padding: 0.5rem 1.2rem; border: 1px solid transparent; border-radius: 8px; background: var(--grad); color: var(--ink); font-size: 0.95rem; font-weight: 550; line-height: 1.2; cursor: pointer; transition: filter 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease), box-shadow 0.3s; }
+.nx .btn:hover { filter: brightness(1.08); box-shadow: 0 0 28px rgb(61 240 168 / 0.28); }
+.nx .btn:active { transform: scale(0.98); }
+.nx .btn svg { transition: transform 0.3s var(--ease); }
+.nx .btn:hover svg.go { transform: translateX(3px); }
+.nx .btn.quiet { background: color-mix(in oklab, var(--card) 72%, transparent); color: var(--fg); border-color: var(--line-strong); }
+.nx .btn.quiet:hover { filter: none; box-shadow: none; border-color: var(--fg); }
+.nx .btn.quiet[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.nx .btn.kept { background: color-mix(in oklab, var(--mint) 13%, transparent); color: var(--mint); border-color: color-mix(in oklab, var(--mint) 55%, transparent); }
+.nx .btn.kept:hover { filter: none; box-shadow: none; border-color: var(--mint); }
+.nx .btn.small { min-height: 2.75rem; padding: 0.35rem 0.95rem; font-size: 0.9rem; white-space: nowrap; }
+.nx .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.nx .link { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 45%, transparent); text-decoration-thickness: 1px; text-underline-offset: 0.3em; font-weight: 500; cursor: pointer; transition: text-decoration-color 0.2s; }
+.nx .link:hover { text-decoration-color: currentColor; }
+/* A link that ends a card or a section: words, then an arrow that moves when you point at it. */
+.nx .more { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; color: var(--accent); font-size: 0.95rem; font-weight: 500; }
+.nx .more::after { content: "→"; transition: transform 0.3s var(--ease); }
+.nx .more:hover::after, .nx a:hover > .more::after, .nx .card:hover .more::after { transform: translateX(4px); }
+.nx .icon-btn { place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border: 1px solid var(--line-strong); border-radius: 8px; background: color-mix(in oklab, var(--card) 72%, transparent); cursor: pointer; transition: border-color 0.2s, background-color 0.2s, color 0.2s; }
+.nx .icon-btn:hover { border-color: var(--fg); }
+
+.nx .input { width: 100%; min-height: 2.9rem; padding: 0.6rem 0.9rem; border: 1px solid var(--line-strong); border-radius: 8px; background: color-mix(in oklab, var(--bg) 70%, #000); color: var(--fg); font-size: 1rem; transition: border-color 0.2s; }
+.nx .pale .input { background: #f3f6f4; }
+.nx .input:hover { border-color: var(--dim); }
+.nx .input::placeholder { color: color-mix(in oklab, var(--dim) 80%, transparent); }
+.nx .input[aria-invalid="true"] { border: 2px solid #ff9db0; }
+.nx select.input { appearance: none; padding-right: 2.4rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='white' stroke-width='1.5'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+.nx .choice { display: flex; align-items: flex-start; gap: 0.75rem; min-height: 2.9rem; padding: 0.75rem 1rem; border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
+.nx .choice:hover { border-color: var(--fg); }
+.nx .choice:has(:checked) { border-color: var(--mint); background: color-mix(in oklab, var(--mint) 9%, var(--card)); box-shadow: inset 0 0 0 1px var(--mint); }
+.nx .choice:has(:focus-visible) { outline: 2px solid var(--fg); outline-offset: 3px; }
+.nx .choice input { flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; accent-color: var(--mint); outline: none; }
+.nx .error { color: #ffb3c1; font-weight: 600; }
+.nx .panel { background: var(--card); border: var(--rule); border-radius: 10px; }
+.nx .hint { border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 0.9rem 1.1rem; }
+/* Small labels. A plain one states a fact that matters now; a soft one is a category; a theme's takes its colour. */
+.nx .tag { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 1.5rem; padding: 0.1rem 0.5rem; border-radius: 4px; background: var(--fg); color: var(--bg); font-family: var(--font-code), ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 40rem) { .nx .tag.hue { max-width: 100%; padding-block: 0.25rem; line-height: 1.25; white-space: normal; } }
+.nx .tag.soft { background: color-mix(in oklab, var(--fg) 9%, transparent); color: var(--dim); }
+.nx .tag.hue { background: color-mix(in oklab, var(--theme) 15%, transparent); color: var(--theme); }
+.nx .pale .tag.hue { background: color-mix(in oklab, var(--theme) 30%, #fff); color: #0d1512; }
+.nx .tag.hue::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--theme); }
+
+/* How these pieces are laid out can be overridden by a utility class on the element, so it sits in a lower layer. */
+@layer components { .nx .card { display: flex; flex-direction: column; } .nx .icon-btn { display: grid; } }
+
+/* Cards sit shoulder to shoulder with a hair's gap, the way the whole site is laid out. */
+.nx .cards { display: grid; gap: 3px; }
+.nx .card { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--card); transition: border-color 0.25s, background-color 0.25s; }
+.nx a.card:hover, .nx .card:has(> a.cover:hover) { border-color: var(--line-strong); background: color-mix(in oklab, var(--card) 88%, var(--fg)); }
+.nx a.cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.nx .ico { width: 2rem; height: 2rem; stroke-width: 1.15; color: var(--fg); }
+.nx .ico-wrap { position: relative; display: block; width: fit-content; }
+.nx .ico-wrap::after { content: ""; position: absolute; right: -0.25rem; top: 0; width: 0.38rem; height: 0.38rem; background: var(--accent); transform: rotate(45deg); box-shadow: 0 0 0 2px var(--card); }
+
+/* Something that's happening, or about to: a card with its theme's light coming in from one corner. */
+.nx .lit { border: 1px solid color-mix(in oklab, var(--theme) 34%, var(--color-edge)); border-radius: 9px; background: radial-gradient(120% 140% at 0% 0%, color-mix(in oklab, var(--theme) 20%, transparent) 0%, transparent 62%), var(--color-slab); }
+/* A theme's colour always means that theme, and it's never the only sign of it. */
+.nx .key { display: inline-flex; align-items: center; gap: 0.5rem; }
+.nx .key::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--theme); flex: none; }
+
+/* The backdrop: an emerald glow, a wide grid and a little grain. */
+.nx .stage { position: relative; isolation: isolate; }
+.nx .glow { position: absolute; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(52% 62% at 72% 34%, rgb(18 190 132 / 0.34), transparent 72%), radial-gradient(40% 50% at 12% 0%, rgb(18 190 132 / 0.1), transparent 70%); }
+.nx .glow.centre { background: radial-gradient(60% 70% at 50% 100%, rgb(18 190 132 / 0.3), transparent 72%); }
+.nx .lines { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(to right, rgb(255 255 255 / 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.055) 1px, transparent 1px); background-size: 10rem 10rem; background-position: center top; -webkit-mask-image: radial-gradient(90% 90% at 50% 30%, #000 30%, transparent 85%); mask-image: radial-gradient(90% 90% at 50% 30%, #000 30%, transparent 85%); }
+.nx .pale .lines, .nx .pale.lines-on > .lines { background-image: linear-gradient(to right, rgb(0 0 0 / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(0 0 0 / 0.05) 1px, transparent 1px); }
+.nx .grain { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0.13; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.nx .slants { position: absolute; z-index: -1; pointer-events: none; color: var(--mint); opacity: 0.4; }
+
+/* The header sits over the page and only takes a background once you've scrolled. */
+.nx .site-header { position: sticky; top: 0; z-index: 30; height: var(--header); border-bottom: 1px solid transparent; transition: background-color 0.35s, border-color 0.35s; }
+.nx .site-header[data-solid] { background: rgb(10 17 15 / 0.8); border-color: var(--line); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
+.nx .segs { display: flex; border: 1px solid var(--line-strong); border-radius: 8px; background: color-mix(in oklab, var(--card) 72%, transparent); overflow: hidden; }
+.nx .segs > * + * { border-left: 1px solid var(--line-strong); }
+.nx .nav-link { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1.05rem; font-size: 0.9rem; font-weight: 500; color: var(--fg); transition: color 0.2s, background-color 0.2s; }
+.nx .nav-link:hover { background: color-mix(in oklab, var(--fg) 7%, transparent); }
+.nx .nav-link[aria-current] { color: var(--mint); background: color-mix(in oklab, var(--mint) 9%, transparent); }
+.nx .seg { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding-inline: 0.85rem; font-family: var(--font-code), ui-monospace, monospace; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--dim); cursor: pointer; transition: color 0.2s, background-color 0.2s; }
+.nx .seg:hover { color: var(--fg); }
+.nx .seg[aria-pressed="true"], .nx .seg[aria-selected="true"] { background: var(--fg); color: var(--bg); }
+.nx dialog.menu { margin: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; border: 0; border-radius: 0; background: radial-gradient(90% 50% at 80% 100%, rgb(18 190 132 / 0.3), transparent 70%), var(--color-night); }
+.nx .menu-link { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 0.95rem; border-top: var(--rule); font-size: clamp(1.7rem, 8vw, 2.3rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; }
+
+/* The opening scene */
+.nx .hero { position: relative; isolation: isolate; margin-top: calc(var(--header) * -1); overflow: hidden; }
+.nx .hero-top { position: relative; display: grid; min-height: max(92svh, 44rem); }
+@media (max-width: 40rem) { .nx .player .seg { padding-inline: 0.6rem; } }
+@media (max-width: 63.99rem) { .nx .hero-scene { inset: 0 0 auto; height: max(92svh, 44rem); -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); } }
+.nx .hero-scene { position: absolute; inset: 0; z-index: -2; }
+.nx .hero-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgb(10 17 15 / 0.86) 0%, rgb(10 17 15 / 0.2) 40%, transparent 55%), linear-gradient(0deg, var(--color-night) 0%, transparent 18%); }
+.nx .hero-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding-top: calc(var(--header) + clamp(1rem, 4svh, 2.5rem)); padding-bottom: 1.75rem; pointer-events: none; }
+.nx .hero-copy :is(a, button) { pointer-events: auto; }
+@media (min-width: 64rem) {
+  .nx .hero-top { min-height: max(74svh, 36rem); }
+  .nx .hero-shade { background: linear-gradient(90deg, rgb(10 17 15 / 0.9) 0%, rgb(10 17 15 / 0.5) 30%, transparent 56%), linear-gradient(0deg, var(--color-night) 0%, transparent 16%); }
+  .nx .hero-copy { justify-content: center; gap: 2.25rem; padding-top: var(--header); padding-bottom: 2rem; }
+}
+.nx .player { position: relative; border: var(--rule); border-radius: 9px; background: rgb(17 25 22 / 0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.nx .now { display: flex; flex-direction: column; min-width: 0; height: 100%; padding: 1rem 1.1rem 1.1rem; }
+.nx .now b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-weight: 500; line-height: 1.3; }
+.nx .tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(13.5rem, 1fr); gap: 3px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.nx .tiles::-webkit-scrollbar { display: none; }
+.nx .tiles > * { scroll-snap-align: start; }
+.nx .iso { width: 5.25rem; height: 3.4rem; color: var(--line-strong); transition: color 0.6s; }
+.nx .iso .fill { fill: transparent; transition: fill 0.6s; }
+.nx [data-live] .iso { color: var(--theme); filter: drop-shadow(0 0 10px color-mix(in oklab, var(--theme) 60%, transparent)); }
+.nx [data-live] .iso .fill { fill: color-mix(in oklab, var(--theme) 26%, transparent); }
+
+/* The building */
+.nx .venue canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.nx .venue canvas:active { cursor: grabbing; }
+.nx .venue-label { position: absolute; left: 0; top: 0; pointer-events: none; text-align: center; white-space: nowrap; line-height: 1.25; transition: opacity 0.4s; }
+.nx .venue-label b { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.2rem 0.5rem; border-radius: 4px; background: rgb(10 17 15 / 0.66); font-family: var(--font-code), ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ash); backdrop-filter: blur(6px); }
+.nx .venue-label[data-lit] b { color: var(--color-frost); }
+.nx .venue-label[data-lit] b::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--theme); box-shadow: 0 0 8px var(--theme); }
+.nx input[type="range"].scrub { appearance: none; display: block; width: 100%; height: 2.75rem; background: transparent; cursor: pointer; }
+.nx .scrub::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--mint) var(--at), var(--line-strong) var(--at)); }
+.nx .scrub::-moz-range-track { height: 2px; background: linear-gradient(90deg, var(--mint) var(--at), var(--line-strong) var(--at)); }
+.nx .scrub::-webkit-slider-thumb { appearance: none; width: 0.85rem; height: 0.85rem; margin-top: calc(-0.425rem + 1px); border: 0; border-radius: 2px; background: var(--mint); transform: rotate(45deg); box-shadow: 0 0 0 5px rgb(79 230 176 / 0.16); transition: box-shadow 0.2s; }
+.nx .scrub:hover::-webkit-slider-thumb { box-shadow: 0 0 0 8px rgb(79 230 176 / 0.2); }
+.nx .scrub::-moz-range-thumb { width: 0.85rem; height: 0.85rem; border: 0; border-radius: 2px; background: var(--mint); transform: rotate(45deg); box-shadow: 0 0 0 5px rgb(79 230 176 / 0.16); }
+.nx .scrub:focus-visible { outline: none; }
+.nx .scrub:focus-visible::-webkit-slider-thumb { outline: 2px solid #fff; outline-offset: 4px; }
+.nx .scrub:focus-visible::-moz-range-thumb { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* The journey drawn as a V: slanted steps down to the summit and back up again. */
+.nx .vee { position: relative; aspect-ratio: 1000 / 430; }
+.nx .vee svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nx .vee .cell { cursor: pointer; }
+.nx .vee .cell polygon { fill: rgb(17 25 22 / 0.7); stroke: var(--line-strong); stroke-width: 1; vector-effect: non-scaling-stroke; transition: fill 0.35s, stroke 0.35s; }
+.nx .vee .cell.later polygon { stroke-dasharray: 4 4; fill: transparent; }
+.nx .vee .cell text { fill: var(--dim); font-size: 13.5px; text-anchor: middle; dominant-baseline: central; transition: fill 0.3s; }
+.nx .vee .cell:hover polygon { stroke: var(--fg); }
+.nx .vee .cell:hover text { fill: var(--fg); }
+.nx .vee .cell.on polygon { fill: url(#vee-on); stroke: var(--mint); stroke-dasharray: none; }
+.nx .vee .cell.on text { fill: #fff; }
+.nx .vee .wire { fill: none; stroke: var(--mint); stroke-width: 0.9; stroke-dasharray: 1; }
+@media (prefers-reduced-motion: no-preference) { .nx .vee .wire { animation: nx-draw 0.7s var(--ease) both; } @keyframes nx-draw { from { stroke-dashoffset: 1; } } }
+.nx .vee-card { position: absolute; left: 33%; top: 0; width: 34%; height: 34%; overflow: hidden; }
+
+/* Programme rows: time, what it is, and one thing to do. */
+.nx .row { position: relative; display: grid; gap: 0.5rem 2rem; padding-block: 1.4rem; border-top: var(--rule); }
+@media (min-width: 48rem) { .nx .row { grid-template-columns: 9rem minmax(0, 1fr) auto; align-items: start; } }
+.nx .was { color: var(--dim); text-decoration: line-through; text-decoration-thickness: 1px; }
+.nx .rooms { display: grid; grid-template-columns: 4rem repeat(5, minmax(0, 1fr)); column-gap: 0.5rem; }
+/* A filter you tick, drawn as a small square box. */
+.nx .tick { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 2.75rem; text-align: left; font-size: 0.92rem; color: var(--dim); cursor: pointer; transition: color 0.2s; }
+.nx .tick::before { content: ""; flex: none; width: 1rem; height: 1rem; border: 1px solid var(--line-strong); border-radius: 3px; transition: background-color 0.2s, border-color 0.2s; }
+.nx .tick:hover { color: var(--fg); }
+.nx .tick[aria-pressed="true"] { color: var(--fg); }
+.nx .tick[aria-pressed="true"]::before { border-color: var(--mint); background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2306231b' stroke-width='2'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E") center / 100% no-repeat; }
+
+/* Portraits wear the site's green until you point at them, or they're the subject of the page. */
+.nx .face { filter: grayscale(1) sepia(0.45) hue-rotate(105deg) saturate(0.75) contrast(1.05) brightness(0.92); transition: filter 0.5s, transform 0.6s var(--ease); }
+.nx .face.live, .nx a:hover .face, .nx a:focus-visible .face, .nx .card:hover .face { filter: none; }
+.nx .person { display: block; }
+.nx .frame { overflow: hidden; border-radius: 7px; background: var(--card); }
+.nx .card:hover .face, .nx .person:hover .face { transform: scale(1.04); }
+
+.nx dialog { margin: auto; padding: 0; border: 1px solid var(--line-strong); border-radius: 12px; background: #0e1614; color: inherit; }
+.nx dialog::backdrop { background: rgb(0 0 0 / 0.7); backdrop-filter: blur(4px); }
+.nx dialog.drawer { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(100vw, 42rem); max-width: none; border-width: 0 0 0 1px; border-radius: 0; }
+
+.nx table { width: 100%; border-collapse: collapse; text-align: left; }
+.nx :is(th, td) { padding: 0.8rem 1rem 0.8rem 0; border-top: var(--rule); vertical-align: top; }
+.nx thead th { border-top: 0; font-family: var(--font-code), ui-monospace, monospace; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--dim); }
+
+/* The concept guide belongs to The Event Link, not to the summit, so it wears their colours. */
+.nx .guide-pill { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.4rem 1rem 0.4rem 0.85rem; border: 1px solid rgb(255 255 255 / 0.16); border-radius: 99px; background: #14243a; color: #fff; font-size: 0.8125rem; font-weight: 600; box-shadow: 0 8px 30px rgb(0 0 0 / 0.5); cursor: pointer; transition: transform 0.3s var(--ease), background-color 0.2s; }
+.nx .guide-pill:hover { background: #1b3050; }
+@media (min-width: 64rem) { .nx .guide-pill { right: 0; bottom: auto; top: 50%; min-height: 0; padding: 0.9rem 0.5rem; border-right: 0; border-radius: 10px 0 0 10px; writing-mode: vertical-rl; translate: 0 -50%; flex-direction: row; } }
+.nx .guide-pill::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #17b8a6; }
+
+@media (prefers-reduced-motion: reduce) { .nx * { transition: none !important; scroll-behavior: auto !important; } }
+@media print { .nx { color-scheme: light; --bg: #fff; --fg: #000; --dim: #333; background: #fff; color: #000; font-size: 11pt; --rule: 1px solid #999; } .nx .no-print { display: none !important; } .nx .panel { background: none; } .nx .hl { background: none; color: #000; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Something new has arrived: it slides in once. */
+  .nx .arrive { animation: nx-arrive 0.6s var(--ease); }
+  @keyframes nx-arrive { from { opacity: 0; transform: translateY(-1.25rem); } }
+  /* The first screen settles into place. */
+  .nx .enter > * { animation: nx-enter 1.1s var(--ease) both; }
+  .nx .enter > :nth-child(2) { animation-delay: 0.08s; }
+  .nx .enter > :nth-child(3) { animation-delay: 0.16s; }
+  .nx .enter > :nth-child(4) { animation-delay: 0.24s; }
+  @keyframes nx-enter { from { opacity: 0; transform: translateY(1.5rem); } }
+  .nx .swap { animation: nx-swap 0.5s var(--ease); }
+  @keyframes nx-swap { from { opacity: 0; transform: translateY(0.6rem); } }
+  /* Sections rise a little as they come into view, where the browser can tie that to scrolling. */
+  @supports (animation-timeline: view()) {
+    .nx .rise { animation: nx-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 32%; }
+    @keyframes nx-rise { from { opacity: 0; transform: translateY(2.5rem); } }
+  }
+}
