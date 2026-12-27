@@ -1,0 +1,96 @@
+/* The Ever After has its own look. Everything here is scoped to .ea so it can't leak into The Event Link's site. */
+.ea {
+  --display: var(--font-bodoni), "Bodoni 72", Didot, serif;
+  --hand: var(--font-hand), "Segoe Script", cursive;
+  background: var(--color-lily);
+  color: var(--color-aloe);
+  font-family: var(--font-albert), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.ea[data-large] { font-size: 1.3rem; }
+.ea[data-large] :is(.text-sm, .text-base) { font-size: 1.15rem; line-height: 1.5; }
+.ea :is(h1, h2, h3) { font-family: var(--display); font-weight: 400; letter-spacing: -0.015em; line-height: 1.08; font-variation-settings: "opsz" 30; }
+.ea h3 { letter-spacing: 0; }
+.ea :focus-visible { outline: 3px solid var(--color-bloom); outline-offset: 3px; }
+.ea [tabindex="-1"]:focus-visible { outline: none; }
+.ea :is(h2, h3).plain { font-family: inherit; font-weight: 600; letter-spacing: 0; line-height: 1.5; }
+.ea ::selection { background: var(--color-bloom); color: #fff; }
+.ea .hand { font-family: var(--hand); line-height: 1.35; }
+.ea .display { font-family: var(--display); font-variation-settings: "opsz" 14; }
+.ea .h3 { font-variation-settings: "opsz" 18; }
+
+.ea .page { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3.5rem); }
+.ea .gap-y { padding-block: clamp(4rem, 9vw, 8rem); }
+.ea .h1 { font-size: clamp(2.6rem, 7vw, 5.25rem); }
+.ea .h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.ea .h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.2; }
+
+.ea .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 3.1rem; padding: 0.7rem 1.6rem; border: 1px solid var(--color-aloe); border-radius: 2px; background: var(--color-aloe); color: #fff; font-weight: 600; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.ea .btn:hover { background: #122b25; }
+.ea .btn.quiet { background: transparent; color: var(--color-aloe); }
+.ea .btn.quiet:hover { background: var(--color-aloe); color: #fff; }
+.ea .btn.small { min-height: 2.75rem; padding: 0.4rem 1rem; font-size: 0.95rem; }
+.ea .btn[aria-disabled="true"], .ea .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.ea .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; font-weight: 600; cursor: pointer; }
+.ea .link:hover { text-decoration-thickness: 2px; }
+
+.ea .input { width: 100%; min-height: 3.1rem; padding: 0.7rem 0.9rem; border: 1px solid #71857e; border-radius: 2px; background: #fff; color: inherit; font-size: 1.0625rem; }
+.ea .input[aria-invalid="true"] { border: 2px solid var(--color-bloom); }
+.ea .choice { display: flex; align-items: flex-start; gap: 0.75rem; min-height: 3.1rem; padding: 0.75rem 1rem; border: 1px solid #a9b5ae; border-radius: 2px; background: #fff; cursor: pointer; }
+.ea .choice:has(:checked) { border-color: var(--color-aloe); box-shadow: inset 0 0 0 1px var(--color-aloe); background: #eef2ec; }
+.ea .choice:has(:focus-visible) { outline: 3px solid var(--color-bloom); outline-offset: 2px; }
+.ea .choice input { flex: none; width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; accent-color: var(--color-aloe); outline: none; }
+.ea .error { color: #94203f; font-weight: 600; }
+
+/* Hero: the postcard's own sky carries on above the painting, and the names sit in it. */
+.ea .hero { position: relative; background: linear-gradient(#e9e7e2, #d8d6d3 55%); overflow: hidden; }
+.ea .hero h1 { font-size: clamp(4rem, 21.5vw, 7rem); line-height: 0.86; letter-spacing: -0.045em; font-variation-settings: "opsz" 52; }
+.ea .amp { font-style: italic; color: var(--color-bloom); letter-spacing: 0; }
+.ea .hero .painting { -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
+
+@media (min-width: 48rem) { .ea .hero h1 { font-size: clamp(7rem, 14.4vw, 13.5rem); font-variation-settings: "opsz" 80; } }
+
+/* The back of a postcard */
+.ea .postcard { position: relative; background: #fffaf0; box-shadow: 0 1px 2px rgb(31 61 54 / 0.18), 0 18px 40px -18px rgb(31 61 54 / 0.38); }
+.ea .address span { display: block; border-bottom: 1px solid #b9b39f; min-height: 2.6rem; padding-top: 0.35rem; }
+.ea .stamp { padding: 6px; background: radial-gradient(circle at 5px 5px, transparent 2.6px, #fff 3px) -5px -5px / 10px 10px; filter: drop-shadow(0 1px 2px rgb(31 61 54 / 0.35)); }
+
+/* The invitation: gilded lace, with Redouté's roses and jasmine growing over two corners */
+.ea .invite { position: relative; overflow: hidden; padding: clamp(10rem, 49vw, 19rem) clamp(2.1rem, 8vw, 4.5rem) clamp(12rem, 56vw, 19rem); background: radial-gradient(60% 45% at 85% 12%, #fbe6e1, transparent), radial-gradient(60% 45% at 12% 88%, #fbe6e1, transparent), #fffaf1; box-shadow: 0 1px 2px rgb(31 61 54 / 0.18), 0 30px 60px -28px rgb(92 40 48 / 0.5); }
+.ea .invite :is(h1, p) { text-wrap: balance; }
+.ea .invite::before { content: ""; position: absolute; inset: 0.55rem; border: 2.6rem solid transparent; border-image: url("./art/lace.svg") 60 / 2.6rem round; pointer-events: none; }
+.ea .invite > img { position: absolute; width: min(64%, 25rem); height: auto; pointer-events: none; }
+.ea .invite > .trim-top { left: 0; top: 0; }
+.ea .invite > .trim-bottom { right: 0; bottom: 0; }
+.ea .invite .names { margin-top: 1rem; font-size: clamp(3.6rem, 11vw, 6.2rem); line-height: 0.98; letter-spacing: -0.02em; font-variation-settings: "opsz" 40; }
+@media (min-width: 48rem) { .ea .invite { padding-block: 9rem 10rem; } }
+
+/* Postcards that turn over */
+.ea .turn { perspective: 1600px; }
+.ea .turn > span { display: block; position: relative; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.ea .turn[aria-pressed="true"] > span { transform: rotateY(180deg); }
+.ea .turn .side { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ea .turn .back { position: absolute; inset: 0; transform: rotateY(180deg); }
+
+/* Envelope cover shown before an invitation is opened */
+.ea .cover { position: fixed; inset: 0; z-index: 40; display: grid; grid-template-rows: auto 1fr auto; background: #ecd9d1; transition: opacity 0.7s; }
+.ea .cover[data-leaving] { opacity: 0; pointer-events: none; }
+.ea .cover canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.ea .flat-envelope { position: relative; width: min(82vw, 34rem); aspect-ratio: 3 / 2; background: #fbf4e8; box-shadow: 0 24px 50px -22px rgb(80 40 40 / 0.55); transition: opacity 0.5s; }
+
+.ea dialog { margin: auto; padding: 0; border: 0; background: var(--color-lily); color: inherit; }
+.ea dialog::backdrop { background: rgb(18 36 32 / 0.6); }
+.ea dialog.drawer { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(100vw, 40rem); max-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ea .cover { display: none; }
+  .ea .turn > span { transition: none; }
+  .ea * { scroll-behavior: auto !important; }
+}
+html[data-opened] .ea .cover[data-first] { display: none; }
+
+@media print {
+  .ea { background: #fff; font-size: 11pt; }
+  .ea .no-print, .ea .cover { display: none !important; }
+}

@@ -1,0 +1,266 @@
+/* Product mockups. Everything inside is sized in em, and 1em follows the
+   mockup's own width, so each one scales as a single picture. */
+.mock {
+  container-type: inline-size;
+  text-align: left;
+}
+.mock > * {
+  font-size: calc(100cqw / var(--w));
+  line-height: 1.35;
+}
+.mock b {
+  font-family: var(--font-manrope), sans-serif;
+  letter-spacing: -0.01em;
+}
+.mock small {
+  font-size: 0.85em;
+  color: #4a5a6e;
+}
+
+.m-frame {
+  overflow: hidden;
+  border: 1px solid #d5ddde;
+  border-radius: 1em;
+  background: #fff;
+  box-shadow: 0 1.5em 3em -1em rgb(20 36 58 / 0.28);
+}
+.m-bar {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  padding: 0.8em 1em;
+  border-bottom: 1px solid #d5ddde;
+}
+.m-bar i {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: #d5ddde;
+}
+.m-bar span {
+  margin-left: 1em;
+  color: #4a5a6e;
+  font-size: 0.9em;
+}
+
+/* Dashboard */
+.m-dash {
+  display: grid;
+  grid-template-columns: 12em minmax(0, 1fr);
+}
+.m-side {
+  padding: 1.4em 1em;
+  background: #14243a;
+  color: #fff;
+}
+.m-side svg {
+  width: 2.8em;
+  margin: 0 0 1.4em 0.4em;
+}
+.m-side p {
+  padding: 0.55em 0.8em;
+  border-radius: 0.5em;
+}
+.m-side p:first-of-type {
+  background: #17b8a6;
+  color: #14243a;
+  font-weight: 600;
+}
+.m-main {
+  padding: 1.6em;
+}
+.m-main > b {
+  font-size: 1.6em;
+}
+.m-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9em;
+  margin: 1.2em 0;
+}
+.m-tiles div {
+  padding: 0.9em 1em;
+  border-radius: 0.7em;
+  background: #f5f7f6;
+}
+.m-tiles b {
+  display: block;
+  font-size: 2em;
+}
+.m-split {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.6em;
+}
+.m-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.7em;
+  height: 14.500em;
+  margin-top: 0.8em;
+  border-bottom: 1px solid #d5ddde;
+}
+.m-chart i {
+  flex: 1;
+  border-radius: 0.3em 0.3em 0 0;
+  background: #65d6c1;
+}
+.m-chart i:nth-child(3) {
+  background: #17b8a6;
+}
+.m-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.6em 0;
+  border-bottom: 1px solid #e6ecec;
+  white-space: nowrap;
+}
+.m-in {
+  color: #0b6f65;
+  font-weight: 600;
+}
+
+/* Phones */
+.m-phone {
+  overflow: hidden;
+  border: 0.55em solid #14243a;
+  border-radius: 2.4em;
+  background: #14243a;
+  box-shadow: 0 1.5em 2.5em -1em rgb(20 36 58 / 0.4);
+}
+.m-head {
+  padding: 2.2em 1.4em 1.6em;
+  background: var(--c, #14243a);
+  color: #fff;
+}
+.m-head b {
+  display: block;
+  font-size: 2em;
+  line-height: 1.1;
+}
+.m-head p {
+  margin-top: 0.6em;
+}
+.m-phone .m-shot {
+  height: 9em;
+  border-radius: 1.8em 1.8em 0 0;
+}
+.m-shot + .m-head {
+  padding-top: 1.2em;
+}
+.m-body {
+  padding: 1.2em 1.4em 1.8em;
+  border-radius: 0 0 1.8em 1.8em;
+  background: #fff;
+}
+.m-btn {
+  display: block;
+  padding: 0.75em 1em;
+  border-radius: 0.6em;
+  background: #17b8a6;
+  color: #14243a;
+  font-weight: 600;
+  text-align: center;
+}
+.m-line {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr);
+  gap: 0.6em;
+  padding: 0.75em 0;
+  border-bottom: 1px solid #e6ecec;
+}
+.m-scan {
+  position: relative;
+  margin: 0 auto;
+  width: 11.500em;
+  padding: 1em;
+  border-radius: 1em;
+  background: #fff;
+}
+.m-ok {
+  display: flex;
+  gap: 0.8em;
+  align-items: center;
+}
+.m-ok svg {
+  flex: none;
+  width: 2.6em;
+}
+
+/* Invitation */
+.m-invite {
+  padding: 2.4em 2em;
+  border-radius: 1em;
+  background: var(--c, #17b8a6);
+  color: var(--t, #14243a);
+  text-align: center;
+  box-shadow: 0 1.5em 2.5em -1em rgb(20 36 58 / 0.35);
+}
+.m-invite b {
+  display: block;
+  margin: 0.35em 0;
+  font-size: 2.4em;
+  line-height: 1.05;
+}
+.m-invite span {
+  display: block;
+  margin-top: 1.4em;
+  padding: 0.7em;
+  border-radius: 0.6em;
+  background: var(--t, #14243a);
+  color: var(--b, #fff);
+  font-weight: 600;
+}
+
+/* Registration */
+.m-reg {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+}
+.m-reg > div:first-child {
+  padding: 2.4em 2em;
+  background: #14243a;
+  color: #fff;
+}
+.m-reg > div:first-child b {
+  display: block;
+  margin-bottom: 0.5em;
+  font-size: 2.3em;
+  line-height: 1.08;
+}
+.m-reg .m-shot {
+  height: 13em;
+  margin: -2.4em -2em 1.8em;
+}
+.m-reg > div:last-child {
+  display: grid;
+  gap: 0.9em;
+  padding: 2em;
+}
+.m-pick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6em;
+}
+.m-pick p,
+.m-input {
+  padding: 0.7em 0.8em;
+  border: 1px solid #a9b6bd;
+  border-radius: 0.6em;
+}
+.m-pick p {
+  text-align: center;
+}
+.m-pick p:first-child {
+  border-color: #17b8a6;
+  background: #e3f6f3;
+  font-weight: 600;
+}
+
+/* Wedding site */
+/* A light edge separates the overlapping screens in the hero */
+.rise .m-phone,
+.rise .m-invite {
+  outline: 0.4em solid #f5f7f6;
+}
