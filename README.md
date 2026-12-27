@@ -61,3 +61,16 @@ Each finished concept is shown as two screen recordings, a scroll through the si
 - `camera.ts` reads QR codes with the device's camera. With two devices, open a pass on one and scan it with the other.
 - The sample passes and the no-signal steps sit behind the "Concept" button (`guide.tsx`).
 - Links can open the door on a chosen moment: `/entrypoint/door?show=nominee` (also `vip`, `used`, `copied`, `cancelled`, `guest`), `?door=vip-1&show=guest`, `?tab=find`, `?tab=walk`.
+
+## Control Room (event operations concept)
+
+- Overview: `/control-room`. Workspaces: `/control-room/team`, `/vendors`, `/programme`, `/guests`, `/budget`, `/map` and `/what-if`. Case study: `/work/control-room`.
+- Pages are in `src/app/control-room`, everything else in `src/control`.
+- Design: a warm paper background, a dark sidebar, serif headings and one blue for selection. Red, amber and green are kept for status, and always come with a label. The styles are in `control.css`.
+- `data.ts` holds the invented festival: 14 people, 10 suppliers, 13 deliveries, 38 tasks, 16 sessions and 8 budget lines. It's always Tuesday 8 February 2028 at 14:20.
+- `logic.ts` holds the rules and `logic.test.ts` checks them. Run `npm test`. Alerts are worked out from the data, so fixing the cause clears the alert. The what-if tool reads the same links between tasks, deliveries, sessions and rooms, and changes nothing by itself.
+- `model.ts` has the table of what each of the six roles can see and change. Switch role in the "Concept" panel (`guide.tsx`).
+- `site-scene.ts` draws the 3D site with Three.js. `map.tsx` puts a labelled list beside it and shows text only if 3D isn't available.
+- `store.ts` keeps each visitor's changes in their own browser. A real system needs a server with a sign-in for each person, so each role's limits are enforced there, plus email or chat delivery for alerts.
+- The team portraits in `src/assets/control/team` are AI-generated. The Concept panel and the case study say so.
+- Links can open a chosen moment: `/control-room/team?open=t-led`, `/vendors?open=falcon`, `/programme?open=s-change`, `/what-if?kind=late&delivery=d-led` (also `kind=speaker&speaker=imani`, `kind=zone&zone=stage`, `kind=surge`, `kind=behind`).

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DemoLink } from "./demo-link";
 import { concepts } from "@/lib/content";
 import { ProjectRecording } from "./recording";
-import { DashboardMock, PhoneMock, PollMock } from "./mockups/mockups";
+import { PhoneMock, PollMock } from "./mockups/mockups";
 
 type Slug = (typeof concepts)[number]["slug"];
 
@@ -11,6 +11,7 @@ export const everAfterRecording = <ProjectRecording screen={{ name: "ever-after-
 
 export const nexusRecording = <ProjectRecording screen={{ name: "nexus-site", alt: "Recording: the Nexus Summit home page, where a 3D building fills with people, then a scroll through the site" }} phone={{ name: "nexus-change", alt: "Recording: a phone shows that a session has moved to another hall, then the attendee's entry pass" }} />;
 
+export const controlRoomRecording = <ProjectRecording screen={{ name: "control-room-desk", alt: "Recording: an event director's overview clears an alert, then a 3D model of the festival site opens zone by zone, then a what-if shows what a late delivery would hold up" }} phone={{ name: "control-room-phone", alt: "Recording: on a phone, an alert about missing slides is cleared, then a late delivery is followed through four tasks and its first steps are added to the board" }} />;
 export const entrypointRecording = <ProjectRecording screen={{ name: "entrypoint-live", alt: "Recording: the organizer's live arrivals screen for an awards evening, with guests counted in door by door" }} phone={{ name: "entrypoint-door", alt: "Recording: a door team's phone admits one guest, stops a pass that was already used, rejects a copied pass, then admits a VIP" }} />;
 
 /** Each preview sits on a flat colour. Phones are shown whole; screens fill the panel. */
@@ -21,7 +22,7 @@ export const previews: Record<Slug, { panel: string; view: React.ReactNode }> = 
     view: everAfterRecording,
   },
   "check-in": { panel: "bg-[#e3f79a]", view: entrypointRecording },
-  dashboard: { panel: "bg-[#dfe6e8]", view: <div className="w-full"><DashboardMock /></div> },
+  dashboard: { panel: "bg-[#e7e2d6]", view: controlRoomRecording },
   mobile: { panel: "bg-teal", view: <><div className="w-2/5 max-w-44"><PhoneMock /></div><div className="mt-10 w-2/5 max-w-44"><PollMock /></div></> },
 };
 

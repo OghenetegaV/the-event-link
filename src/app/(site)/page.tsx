@@ -33,7 +33,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
 
-      <section className="overflow-x-clip bg-paper">
+      <section className="overflow-x-clip bg-[linear-gradient(125deg,#ffffff_0%,#eef8f6_42%,#d4f1ea_100%)]">
         <div className="wrap grid items-center gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.150fr)] lg:gap-10 lg:py-16">
           <div>
             <p className="text-sm font-semibold tracking-wide text-teal-ink">EVENT TECHNOLOGY, BUILT AROUND YOU</p>
@@ -41,8 +41,7 @@ export default function Home() {
               Whatever You&apos;re Planning, We Have a Digital Solution.
             </h1>
             <p className="mt-5 max-w-xl text-lg text-slate">
-              From personalized event websites and digital invitations to registration platforms, guest management systems and
-              custom applications, we design and develop digital solutions tailored to your event.
+              We design and build the websites, invitations and guest tools your event needs.
             </p>
             <div className="max-w-md"><TypingLine /></div>
             <div className="mt-6"><Buttons secondary="Explore Our Solutions" href="/solutions" /></div>
