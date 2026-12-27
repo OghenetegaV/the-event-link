@@ -49,3 +49,15 @@ Each finished concept is shown as two screen recordings, a scroll through the si
 - `store.ts` keeps each visitor's changes in their own browser. A real summit needs a server that applies the same rules, checks who is signed in and sends the messages.
 - `public/nexus/sw.js` keeps an opened schedule and pass working offline. It only runs in production builds.
 - Sample codes: attendee `MAYA-2K7Q`, speaker `SPK-OSEI`, exhibitor `EXH-BRAMB`, sponsor `SPN-NORTH`, VIP invitation `VIP-NEXUS27`.
+
+## EntryPoint (check-in concept)
+
+- Door screen: `/entrypoint/door`. Supervisor: `/entrypoint/supervisor` (PIN `2580`). Live arrivals: `/entrypoint/live`. A guest's pass: `/entrypoint/pass/<code>`. Case study: `/work/entrypoint`.
+- Pages are in `src/app/entrypoint`, everything else in `src/entrypoint`.
+- Design: a bright, high-contrast door screen where the answer fills the screen (green admit, amber wait, red stop, each with an icon and a word), and a navy operations screen for the organizer. The styles are in `entrypoint.css`.
+- `logic.ts` holds the door rules and `logic.test.ts` checks them. Run `npm test`.
+- `guests.ts` makes the 2,000 invented guests and the sample passes. The evening starts at 19:06 and plays forward; the crowd's arrivals come from each guest's planned time, and only the visitor's own actions are saved.
+- `store.ts` keeps each visitor's changes in their own browser. A real evening needs a server that signs each pass with a secret, gives each device its own sign-in and has the final say when two doors scan the same pass.
+- `camera.ts` reads QR codes with the device's camera. With two devices, open a pass on one and scan it with the other.
+- The sample passes and the no-signal steps sit behind the "Concept" button (`guide.tsx`).
+- Links can open the door on a chosen moment: `/entrypoint/door?show=nominee` (also `vip`, `used`, `copied`, `cancelled`, `guest`), `?door=vip-1&show=guest`, `?tab=find`, `?tab=walk`.
