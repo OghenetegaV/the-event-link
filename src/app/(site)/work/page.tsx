@@ -6,7 +6,7 @@ import { concepts } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Our work",
-  description: "Concept projects from The Event Link: a complete wedding experience, a conference platform, door check-in for 2,000 guests, an event operations dashboard and a mobile event experience.",
+  description: "Concept projects from The Event Link: a complete wedding experience, a conference platform, door check-in for 2,000 guests, an event operations dashboard and an online exhibition in 3D.",
   alternates: { canonical: "/work" },
 };
 

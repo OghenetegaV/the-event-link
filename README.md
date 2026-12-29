@@ -74,3 +74,18 @@ Each finished concept is shown as two screen recordings, a scroll through the si
 - `store.ts` keeps each visitor's changes in their own browser. A real system needs a server with a sign-in for each person, so each role's limits are enforced there, plus email or chat delivery for alerts.
 - The team portraits in `src/assets/control/team` are AI-generated. The Concept panel and the case study say so.
 - Links can open a chosen moment: `/control-room/team?open=t-led`, `/vendors?open=falcon`, `/programme?open=s-change`, `/what-if?kind=late&delivery=d-led` (also `kind=speaker&speaker=imani`, `kind=zone&zone=stage`, `kind=surge`, `kind=behind`).
+
+## Beyond the Venue (online exhibition concept)
+
+- Home: `/beyond`. 3D exhibition: `/beyond/explore`. List: `/beyond/exhibits` and `/beyond/exhibits/[id]`. Also `/beyond/programme`, `/beyond/visit` and `/beyond/exhibitors`. Case study: `/work/beyond-the-venue`.
+- Pages are in `src/app/beyond`, everything else in `src/beyond`.
+- Design: a daylight gallery. Paper background, black type in Archivo, and colour only on the six rooms and the work. The styles are in `beyond.css`.
+- `data.ts` holds the invented exhibition: 12 makers, 12 exhibits, 4 partners, 6 speakers, 8 sessions and 3 lounge tables. It's always 6 May 2028 at 14:40 UTC, and times are shown in the visitor's own time zone.
+- `logic.ts` holds the rules and `logic.test.ts` checks them. Run `npm test`.
+- `forms.ts` builds the twelve objects in code with Three.js, so there are no model files. `viewer.ts` is the turntable on an exhibit's page. `world.ts` is the whole exhibition: six rooms round an atrium, with a camera that only rests on the plan, a room or one exhibit.
+- `stage.tsx` hosts the 3D scene and shows a fallback if WebGL can't start. Everything in the scene is also an ordinary button or link, and the list pages work without 3D.
+- `store.ts` keeps each visitor's changes in their own browser. A real exhibition needs a server with sign-in, storage and review for exhibitors' 3D models, a video service for live sessions, and email delivery.
+- The stills in `src/assets/beyond/exhibits` are taken from the 3D models. The speaker portraits in `src/assets/beyond/speakers` are AI-generated, and the footer, the Concept panel and the case study say so.
+- The exhibitor's desk opens with `studio@nordandnook.example`. Things to try are in the "Concept" panel (`guide.tsx`).
+- Links can open a chosen moment: `/beyond/explore?space=showcase`, `/beyond/explore?exhibit=tide`, `/beyond/exhibits?space=gallery`, `/beyond/exhibits?q=lamp`.
+- `public/recordings/beyond-walk.mp4` is the film on the programme page, recorded from the 3D exhibition.

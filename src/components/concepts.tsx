@@ -3,7 +3,6 @@ import Link from "next/link";
 import { DemoLink } from "./demo-link";
 import { concepts } from "@/lib/content";
 import { ProjectRecording } from "./recording";
-import { PhoneMock, PollMock } from "./mockups/mockups";
 
 type Slug = (typeof concepts)[number]["slug"];
 
@@ -13,6 +12,7 @@ export const nexusRecording = <ProjectRecording screen={{ name: "nexus-site", al
 
 export const controlRoomRecording = <ProjectRecording screen={{ name: "control-room-desk", alt: "Recording: an event director's overview clears an alert, then a 3D model of the festival site opens zone by zone, then a what-if shows what a late delivery would hold up" }} phone={{ name: "control-room-phone", alt: "Recording: on a phone, an alert about missing slides is cleared, then a late delivery is followed through four tasks and its first steps are added to the board" }} />;
 export const entrypointRecording = <ProjectRecording screen={{ name: "entrypoint-live", alt: "Recording: the organizer's live arrivals screen for an awards evening, with guests counted in door by door" }} phone={{ name: "entrypoint-door", alt: "Recording: a door team's phone admits one guest, stops a pass that was already used, rejects a copied pass, then admits a VIP" }} />;
+export const beyondRecording = <ProjectRecording screen={{ name: "beyond-desk", alt: "Recording: a plan of six coloured exhibition rooms turns slowly, then the camera flies into a red showroom, a lamp changes colour and lights up, and the view moves on to a glowing paper moon" }} phone={{ name: "beyond-phone", alt: "Recording: on a phone, a 3D table lamp is turned, lit and shown in four colours, then the view glides to a folded chair" }} />;
 
 /** Each preview sits on a flat colour. Phones are shown whole; screens fill the panel. */
 export const previews: Record<Slug, { panel: string; view: React.ReactNode }> = {
@@ -23,7 +23,7 @@ export const previews: Record<Slug, { panel: string; view: React.ReactNode }> = 
   },
   "check-in": { panel: "bg-[#e3f79a]", view: entrypointRecording },
   dashboard: { panel: "bg-[#e7e2d6]", view: controlRoomRecording },
-  mobile: { panel: "bg-teal", view: <><div className="w-2/5 max-w-44"><PhoneMock /></div><div className="mt-10 w-2/5 max-w-44"><PollMock /></div></> },
+  mobile: { panel: "bg-[#ffd9cf]", view: beyondRecording },
 };
 
 export function ConceptPreview({ slug, className = "" }: { slug: Slug; className?: string }) {
